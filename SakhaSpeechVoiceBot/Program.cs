@@ -22,6 +22,15 @@ builder.Services.AddOptions<BotOptions>()
     .Validate(options => !string.IsNullOrWhiteSpace(options.TelegramToken), "Укажите Bot__TelegramToken в .env.")
     .Validate(options => !string.IsNullOrWhiteSpace(options.SpeechApiKey), "Укажите Bot__SpeechApiKey в .env.")
     .ValidateOnStart();
+builder.Services.AddOptions<VoiceLimits>()
+    .BindConfiguration("VoiceLimits")
+    .Validate(limits => limits.MaxVoiceSeconds > 0 && limits.MaxVoiceBytes is > 0 and <= VoiceLimits.TelegramMaxFileBytes &&
+        limits.MaxRequestsPerMinute > 0 && limits.UserDailySeconds > 0 && limits.GlobalDailySeconds > 0,
+        "Задайте положительные значения VoiceLimits. MaxVoiceBytes не должен превышать 20 МБ.")
+    .ValidateOnStart();
+builder.Services.AddSingleton(services => services.GetRequiredService<IOptions<VoiceLimits>>().Value);
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IVoiceQuotaStore, InMemoryVoiceQuotaStore>();
 
 builder.Services.AddSingleton<ITelegramBotClient>(services =>
     new TelegramBotClient(services.GetRequiredService<IOptions<BotOptions>>().Value.TelegramToken));

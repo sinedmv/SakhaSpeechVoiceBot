@@ -7,13 +7,13 @@ namespace SakhaSpeechVoiceBot.Infrastructure;
 
 public sealed class SakhaSpeechClient(HttpClient http, string apiKey) : ISpeechRecognizer
 {
-    private const int SynchronousMaxSeconds = 60;
-    private const int SynchronousMaxBytes = 1_000_000;
+    private const int HttpV1MaxSeconds = 60;
+    private const int HttpV1MaxBytes = 1_000_000;
     private readonly AuthenticationHeaderValue authorization = new("Api-Key", apiKey);
 
     public Task<string> RecognizeAsync(byte[] audio, int durationSeconds, CancellationToken cancellationToken)
     {
-        return durationSeconds <= SynchronousMaxSeconds && audio.Length <= SynchronousMaxBytes &&
+        return durationSeconds <= HttpV1MaxSeconds && audio.Length <= HttpV1MaxBytes &&
             audio.AsSpan().StartsWith("OggS"u8)
             ? RecognizeShortAsync(audio, cancellationToken)
             : RecognizeFileAsync(audio, cancellationToken);
