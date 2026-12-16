@@ -17,7 +17,8 @@ internal sealed class VoiceMessageHandler(
 {
     private const int MaxFileBytes = 20 * 1024 * 1024;
 
-    public bool Handles(ChatType chatType) => chatType is ChatType.Private or ChatType.Group or ChatType.Supergroup;
+    public bool Handles(Message message) =>
+        message.Voice is not null && message.Chat.Type is ChatType.Private or ChatType.Group or ChatType.Supergroup;
 
     public async Task HandleAsync(Message message, CancellationToken cancellationToken)
     {

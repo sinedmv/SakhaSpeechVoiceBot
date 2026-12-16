@@ -33,6 +33,7 @@ builder.Services.AddSingleton<TranscribeVoice>();
 
 builder.Services.AddSingleton<TelegramReplySender>();
 builder.Services.AddSingleton<IChatMessageHandler, VoiceMessageHandler>();
+builder.Services.AddSingleton<IChatMessageHandler, PrivateTextMessageHandler>();
 builder.Services.AddHostedService<TelegramUpdateWorker>();
 
 using var host = builder.Build();

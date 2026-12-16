@@ -53,7 +53,7 @@ internal sealed class TelegramUpdateWorker(
                 {
                     if (update.Message is { } message)
                     {
-                        var handler = handlers.FirstOrDefault(handler => handler.Handles(message.Chat.Type));
+                        var handler = handlers.FirstOrDefault(handler => handler.Handles(message));
                         if (handler is not null)
                         {
                             await handler.HandleAsync(message, stoppingToken);

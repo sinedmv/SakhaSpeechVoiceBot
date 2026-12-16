@@ -1,10 +1,9 @@
 using Telegram.Bot.Types;
-using Telegram.Bot.Types.Enums;
 
 namespace SakhaSpeechVoiceBot.Telegram;
 
 internal interface IChatMessageHandler
 {
-    bool Handles(ChatType chatType);
+    bool Handles(Message message);
     Task HandleAsync(Message message, CancellationToken cancellationToken);
 }
