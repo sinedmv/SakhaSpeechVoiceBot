@@ -1,0 +1,9 @@
+services:
+  bot:
+    image: "sakha-speech-voice-bot:${BOT_IMAGE_VERSION:-0.1.0}"
+    build: .
+    pull_policy: never
+    env_file: ./SakhaSpeechVoiceBot/.env
+    restart: unless-stopped
+    logging:
+      driver: local

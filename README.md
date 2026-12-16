@@ -2,22 +2,50 @@
 
 Telegram-бот расшифровывает голосовые сообщения на якутском языке через [Sakha Speech](https://speech.ctai.dev/docs). Он работает в личных чатах, группах и супергруппах и отвечает текстом на исходное голосовое, в том числе в той же теме форума. Текст, команды вроде `/start`, аудиофайлы и видеокружки бот игнорирует.
 
-## Настройка и запуск
+## Настройка
 
-1. Установите SDK .NET 9.
-2. Если у вас ещё нет бота, создайте его командой `/newbot` в `@BotFather` и получите токен. Для распознавания также нужен API-ключ Sakha Speech.
-3. Скопируйте [`.env.example`](SakhaSpeechVoiceBot/.env.example) в `SakhaSpeechVoiceBot/.env` и подставьте свои значения. Git игнорирует файл `.env`.
+1. Если у вас ещё нет бота, создайте его командой `/newbot` в `@BotFather` и получите токен. Для распознавания также нужен API-ключ Sakha Speech.
+2. Скопируйте [`.env.example`](SakhaSpeechVoiceBot/.env.example) в `SakhaSpeechVoiceBot/.env` и подставьте свои значения без кавычек. Git игнорирует файл `.env`.
 
    ```dotenv
    Bot__TelegramToken=ваш_токен_Telegram
    Bot__SpeechApiKey=ваш_ключ_Sakha_Speech
    ```
 
-4. Запустите проект из корня репозитория.
+## Локальный запуск
 
-   ```sh
-   dotnet run --project SakhaSpeechVoiceBot/SakhaSpeechVoiceBot.csproj
-   ```
+Установите SDK .NET 9 и запустите проект из корня репозитория.
+
+```sh
+dotnet run --project SakhaSpeechVoiceBot/SakhaSpeechVoiceBot.csproj
+```
+
+## Запуск через Docker Compose
+
+Установите Docker с поддержкой Linux-контейнеров и плагином Compose. Заполните `SakhaSpeechVoiceBot/.env` и выполните из корня репозитория.
+
+```sh
+docker compose build bot
+docker compose up -d --no-build bot
+```
+
+[Compose](compose.yaml) собирает образ из [Dockerfile](Dockerfile), запускает бота в фоне и передаёт ключи через `env_file`. Файлы `.env` исключены из контекста сборки. Боту достаточно исходящего HTTPS к `api.telegram.org` и `speech.ctai.dev`. На один токен должен приходиться один экземпляр бота, поэтому перед переходом на Compose остановите экземпляр, запущенный вручную. [Переменные окружения в Compose](https://docs.docker.com/reference/compose-file/services/#env_file)
+
+- `docker compose logs -f --timestamps bot` показывает журнал с отметками времени.
+- `docker compose stop` останавливает бота.
+- `docker compose up -d --no-build --force-recreate bot` применяет новые значения из `SakhaSpeechVoiceBot/.env` к выбранной версии.
+
+### Обновление и откат
+
+Первая версия образа — `sakha-speech-voice-bot:0.1.0`. Для каждого релиза выбирайте новый тег, чтобы предыдущий образ оставался доступен для отката. На сервере задайте версию в корневом `.env` рядом с `compose.yaml`. Файл `SakhaSpeechVoiceBot/.env` используется для ключей бота.
+
+```dotenv
+BOT_IMAGE_VERSION=0.1.1
+```
+
+Получите исходный код новой версии, затем выполните команды сборки и запуска из предыдущего раздела. `docker compose images bot` показывает образ текущего контейнера, а `docker image ls sakha-speech-voice-bot` — образы, доступные на хосте. [Теги при сборке в Compose](https://docs.docker.com/reference/cli/docker/compose/build/)
+
+Для отката убедитесь, что предыдущий тег есть на хосте, верните его в корневом `.env` и выполните `docker compose up -d --no-build bot`. Compose запустит сохранённый локальный образ. [Запуск сервиса в Compose](https://docs.docker.com/reference/cli/docker/compose/up/)
 
 ## Использование в Telegram
 
@@ -30,6 +58,12 @@ Telegram-бот расшифровывает голосовые сообщени
 - Бот получает обновления через long polling и обрабатывает сообщения по одному для всех чатов. Пока он расшифровывает длинное голосовое, следующие сообщения ждут своей очереди.
 - Запись OGG/Opus длительностью до 60 секунд и размером до 1 МБ отправляется в Sakha Speech через HTTP v1. Для остальных записей бот запускает операцию через HTTP v3 и ждёт результат до 10 минут.
 - Во время обработки бот держит данные в памяти. Аудио передаётся в Sakha Speech, а расшифровка отправляется в Telegram. Длинный текст разбивается на несколько сообщений.
+
+## Журнал обработки
+
+Бот записывает тип чата, длительность и размер записи, время обработки и итог. Итоги включают успешное распознавание (`Recognized`), отсутствие речи (`NoSpeech`), превышение лимита размера (`FileTooLarge`), ошибку скачивания (`DownloadFailed`) и ошибку распознавания (`RecognitionFailed`). Ошибка отправки ответа записывается отдельным предупреждением.
+
+В этих событиях отсутствуют Telegram ID пользователей и чатов, имена, аудио и текст расшифровки. Compose использует локальный драйвер Docker с автоматической ротацией журнала. [Локальный драйвер Docker](https://docs.docker.com/engine/logging/drivers/local/)
 
 ## Ошибки и перезапуски
 
