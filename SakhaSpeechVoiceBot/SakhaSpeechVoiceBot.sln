@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SakhaSpeechVoiceBot", "SakhaSpeechVoiceBot.csproj", "{2FA8124D-E5B6-4E4C-B4BF-65DAF69D4394}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SakhaSpeechVoiceBot.Application", "..\SakhaSpeechVoiceBot.Application\SakhaSpeechVoiceBot.Application.csproj", "{F2C06FC9-912D-4B55-B974-6F562A69D476}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SakhaSpeechVoiceBot.Infrastructure", "..\SakhaSpeechVoiceBot.Infrastructure\SakhaSpeechVoiceBot.Infrastructure.csproj", "{4D2AF6AC-ADC5-4412-B860-81FC71A012DF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2FA8124D-E5B6-4E4C-B4BF-65DAF69D4394}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FA8124D-E5B6-4E4C-B4BF-65DAF69D4394}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FA8124D-E5B6-4E4C-B4BF-65DAF69D4394}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FA8124D-E5B6-4E4C-B4BF-65DAF69D4394}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2C06FC9-912D-4B55-B974-6F562A69D476}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2C06FC9-912D-4B55-B974-6F562A69D476}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2C06FC9-912D-4B55-B974-6F562A69D476}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2C06FC9-912D-4B55-B974-6F562A69D476}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D2AF6AC-ADC5-4412-B860-81FC71A012DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D2AF6AC-ADC5-4412-B860-81FC71A012DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D2AF6AC-ADC5-4412-B860-81FC71A012DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D2AF6AC-ADC5-4412-B860-81FC71A012DF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

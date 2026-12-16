@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="DotNetEnv" Version="3.2.0" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.23" />
+        <PackageReference Include="Telegram.Bot" Version="22.10.5.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SakhaSpeechVoiceBot.Application\SakhaSpeechVoiceBot.Application.csproj" />
+        <ProjectReference Include="..\SakhaSpeechVoiceBot.Infrastructure\SakhaSpeechVoiceBot.Infrastructure.csproj" />
+    </ItemGroup>
+
+</Project>
