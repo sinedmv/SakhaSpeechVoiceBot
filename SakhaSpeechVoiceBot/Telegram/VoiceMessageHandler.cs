@@ -45,7 +45,7 @@ internal sealed class VoiceMessageHandler(
     {
         if (voice.FileSize > MaxFileBytes)
         {
-            return ("Telegram позволяет боту скачать голосовое сообщение размером до 20 МБ.", "FileTooLarge", null);
+            return ("Бот 20 МБ-тан улахан файлы хачайдаан ылан кыайбат.", "FileTooLarge", null);
         }
 
         var failureOutcome = "DownloadFailed";
@@ -58,12 +58,12 @@ internal sealed class VoiceMessageHandler(
             failureOutcome = "RecognitionFailed";
             var transcript = await transcribeVoice.ExecuteAsync(audio.ToArray(), voice.Duration, cancellationToken);
             return transcript is null
-                ? ("В голосовом сообщении не удалось распознать речь.", "NoSpeech", null)
+                ? ("Этиллибит тыллары араарар сатаммата.", "NoSpeech", null)
                 : (transcript, "Recognized", null);
         }
         catch (Exception error) when (!cancellationToken.IsCancellationRequested && IsRecognitionError(error))
         {
-            return ("Не удалось расшифровать голосовое сообщение. Попробуйте отправить его ещё раз.", failureOutcome, error);
+            return ("Куолаһы тиэкискэ көһөрөр сатаммата. Иккистээн ыытан көрүҥ.", failureOutcome, error);
         }
     }
 
