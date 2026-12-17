@@ -41,7 +41,9 @@ builder.Services.AddSingleton<ISpeechRecognizer>(services => new SakhaSpeechClie
 builder.Services.AddSingleton<TranscribeVoice>();
 
 builder.Services.AddSingleton<TelegramReplySender>();
+builder.Services.AddSingleton<TelegramMediaTranscriber>();
 builder.Services.AddSingleton<IChatMessageHandler, VoiceMessageHandler>();
+builder.Services.AddSingleton<IChatMessageHandler, VideoNoteMessageHandler>();
 builder.Services.AddSingleton<IChatMessageHandler, PrivateTextMessageHandler>();
 builder.Services.AddHostedService<TelegramUpdateWorker>();
 
